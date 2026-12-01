@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from jose import jwt
 
 from app.config.constants import FINALIDADE_TOKEN_SESSAO, MINUTOS_EXPIRACAO_TOKEN
-from app.utils.data_utils import agora
+from app.utils.data_utils import expiracao_jwt
 
 load_dotenv()
 
@@ -48,12 +48,11 @@ def decodificar_token(token: str | None) -> dict | None:
 
 def criar_token_sessao(idusuario: int | str) -> str:
     """JWT do cookie de sessão, válido por MINUTOS_EXPIRACAO_TOKEN."""
-    expira_em = agora() + timedelta(minutes=MINUTOS_EXPIRACAO_TOKEN)
     return criar_token(
         {
             "sub": str(idusuario),
             "finalidade": FINALIDADE_TOKEN_SESSAO,
-            "exp": int(expira_em.timestamp()),
+            "exp": expiracao_jwt(timedelta(minutes=MINUTOS_EXPIRACAO_TOKEN)),
         }
     )
 

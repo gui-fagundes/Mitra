@@ -22,7 +22,7 @@ from app.models.auditoria_model import (
 )
 from app.models.usuario_model import Usuario
 from app.services import auditoria_services, usuario_services
-from app.utils.data_utils import agora
+from app.utils.data_utils import agora, expiracao_jwt
 from app.utils.seguranca_utils import (
     criar_token,
     criar_token_sessao,
@@ -100,13 +100,12 @@ def _impressao_senha(usuario: Usuario) -> str:
 
 
 def gerar_token_redefinicao(usuario: Usuario) -> str:
-    expira_em = agora() + timedelta(minutes=MINUTOS_VALIDADE_TOKEN_SENHA)
     return criar_token(
         {
             "sub": str(usuario.idusuario),
             "finalidade": FINALIDADE_TOKEN_REDEFINIR_SENHA,
             "impressao": _impressao_senha(usuario),
-            "exp": int(expira_em.timestamp()),
+            "exp": expiracao_jwt(timedelta(minutes=MINUTOS_VALIDADE_TOKEN_SENHA)),
         }
     )
 
@@ -183,13 +182,12 @@ def redefinir_senha(payload: dict, db: Session) -> Usuario:
 
 
 def gerar_token_verificacao(usuario: Usuario) -> str:
-    expira_em = agora() + timedelta(hours=HORAS_VALIDADE_TOKEN_VERIFICACAO)
     return criar_token(
         {
             "sub": str(usuario.idusuario),
             "finalidade": FINALIDADE_TOKEN_VERIFICAR_EMAIL,
             "email": usuario.email,
-            "exp": int(expira_em.timestamp()),
+            "exp": expiracao_jwt(timedelta(hours=HORAS_VALIDADE_TOKEN_VERIFICACAO)),
         }
     )
 
