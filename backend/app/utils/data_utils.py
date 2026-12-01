@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from fastapi import HTTPException, status
@@ -7,8 +7,20 @@ fuso_brasil = ZoneInfo("America/Sao_Paulo")
 
 
 def agora() -> datetime:
-    """Data/hora local naive — o MVP é BR-only (ver docs/backend-plan.md)."""
-    return datetime.now()
+    """Data/hora de Brasília.
+
+    Não depende do fuso do servidor: em produção o contêiner roda em UTC, e o
+    frontend interpreta as datas sem fuso como horário local do navegador.
+    """
+    return datetime.now(fuso_brasil).replace(tzinfo=None)
+
+
+def expiracao_jwt(validade: timedelta) -> int:
+    """Instante de expiração para o campo `exp` do JWT (segundos desde a época, em UTC).
+
+    Não usa `agora()`: `.timestamp()` de uma data naive supõe o fuso do servidor.
+    """
+    return int((datetime.now(UTC) + validade).timestamp())
 
 
 # Daqui para baixo: sem uso no MVP até agora — mantido para avaliação na limpeza
