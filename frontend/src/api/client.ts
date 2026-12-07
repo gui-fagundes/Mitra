@@ -18,12 +18,24 @@ export const api = axios.create({
   withCredentials: true,
 })
 
+// Quem trata a sessão expirada (registrado em main.ts, para não importar router
+// e store aqui e criar dependência circular).
+let tratarSessaoExpirada: (() => void) | null = null
+export function aoExpirarSessao(fn: () => void) {
+  tratarSessaoExpirada = fn
+}
+
 // O FastAPI devolve erros em `detail` (nome fixo do framework): string para
 // HTTPException, lista de erros de validação para 422.
 api.interceptors.response.use(
   (res) => res,
   (err: AxiosError<{ detail?: unknown }>) => {
     const status = err.response?.status ?? 0
+
+    // 401 só vem de token ausente, expirado ou inválido — exceto no login, em que
+    // significa senha errada.
+    if (status === 401 && err.config?.url !== '/conta/entrar') tratarSessaoExpirada?.()
+
     let detalhe = err.message
 
     const bruto = err.response?.data?.detail
