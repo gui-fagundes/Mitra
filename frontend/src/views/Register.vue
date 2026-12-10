@@ -105,17 +105,17 @@ const papeis: Array<{ id: Papel; t: string; d: string }> = [
           Uma conta, os dois lados.
         </h2>
         <p class="max-w-[44ch] text-[15px] leading-[1.55] text-ink-soft">
-          Você pode contratar um serviço hoje e oferecer o seu amanhã — mesmo
-          cadastro, mesmo histórico de reputação.
+          Você pode contratar um serviço hoje e oferecer o seu amanhã, com o mesmo
+          cadastro e o mesmo histórico de reputação.
         </p>
       </div>
 
       <ul class="flex flex-col gap-3">
         <li
           v-for="b in [
-            'Escolha do papel na conta — cliente, prestador ou ambos.',
+            'Escolha do papel na conta: cliente, prestador ou ambos.',
             'Verificação de CNPJ opcional, com selo visível no perfil.',
-            'Seus dados são seus — exportação e exclusão pela LGPD.',
+            'Seus dados são seus: você pode exportá-los, conforme a LGPD.',
           ]"
           :key="b"
           class="flex items-start gap-3"
@@ -144,7 +144,7 @@ const papeis: Array<{ id: Papel; t: string; d: string }> = [
             Criar conta
           </h1>
           <p class="text-sm text-muted">
-            Escolha como quer usar o Mitra — pode mudar depois.
+            Escolha como quer usar o Mitra. Você pode mudar depois.
           </p>
         </div>
 
@@ -184,6 +184,20 @@ const papeis: Array<{ id: Papel; t: string; d: string }> = [
                 </span>
               </label>
             </div>
+
+            <!-- Quem oferece serviços já nasce com a vitrine (usuario_services.cadastrar) -->
+            <p
+              v-if="papel !== 'cliente'"
+              class="mt-3 flex gap-2.5 rounded-lg bg-gold-soft px-3.5 py-3 text-[13px] leading-[1.5] text-gold-ink"
+            >
+              <i class="fa fa-info-circle mt-0.5"></i>
+              <span>
+                Sua vitrine de prestador será criada junto com a conta, e seu perfil passa a ser
+                público. Depois do cadastro, você escolhe até três serviços, monta o portfólio e,
+                se quiser, valida o CNPJ. Você aparece na busca assim que cadastrar o primeiro
+                serviço.
+              </span>
+            </p>
           </fieldset>
 
           <!-- Campos -->

@@ -499,7 +499,7 @@ async function sair() {
           <div class="mb-5">
             <h1 class="text-xl font-semibold md:text-2xl">Portfólio</h1>
             <div class="mt-0.5 text-[13px] text-muted">
-              Suas fotos de trabalho — arraste (ou use ◀ ▶) para reordenar.
+              Suas fotos de trabalho. Arraste (ou use ◀ ▶) para reordenar.
             </div>
           </div>
           <p v-if="semVitrine" class="text-sm text-muted">
