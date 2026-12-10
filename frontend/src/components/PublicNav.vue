@@ -29,7 +29,7 @@ const sessao = useSessaoStore()
       >
       <router-link
         v-if="!sessao.logado"
-        to="/#como-funciona"
+        to="/como-funciona"
         class="text-sm font-medium text-ink-soft hover:text-ink"
         >Como funciona</router-link
       >

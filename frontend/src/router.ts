@@ -15,6 +15,11 @@ const router = createRouter({
       component: () => import('./views/Buscar.vue'),
     },
     {
+      path: '/como-funciona',
+      name: 'como-funciona',
+      component: () => import('./views/ComoFunciona.vue'),
+    },
+    {
       path: '/prestador/:id',
       name: 'prestador',
       component: () => import('./views/PerfilPrestador.vue'),
