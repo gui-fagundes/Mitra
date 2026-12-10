@@ -36,7 +36,7 @@ const router = useRouter()
       <div class="mono">Mitra · plataforma de serviços</div>
       <div>
         <h2 class="mb-3 text-[34px] font-semibold leading-[1.15] tracking-[-0.02em]">
-          O prestador aparece por conta do trabalho — não do orçamento.
+          O prestador aparece por conta do trabalho, não do orçamento.
         </h2>
         <p class="max-w-[44ch] text-[15px] leading-[1.55] text-ink-soft">
           Ordenação orgânica por reputação, atividade e proximidade. Sem posições
