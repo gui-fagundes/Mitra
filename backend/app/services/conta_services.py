@@ -22,6 +22,7 @@ from app.models.auditoria_model import (
 )
 from app.models.usuario_model import Usuario
 from app.services import auditoria_services, usuario_services
+from app.utils import email_utils
 from app.utils.data_utils import agora, expiracao_jwt
 from app.utils.seguranca_utils import (
     criar_token,
@@ -124,8 +125,8 @@ def solicitar_redefinicao_senha(payload: dict, db: Session) -> tuple[Usuario, st
     return usuario, link
 
 
-def montar_email_redefinicao(usuario: Usuario, link: str) -> tuple[str, str]:
-    """(assunto, corpo em texto) do e-mail de redefinição de senha."""
+def montar_email_redefinicao(usuario: Usuario, link: str) -> tuple[str, str, str]:
+    """(assunto, corpo em texto, corpo em HTML) do e-mail de redefinição de senha."""
     assunto = "Redefinição de senha · Mitra"
     corpo = (
         f"Olá, {usuario.nome}.\n\n"
@@ -135,7 +136,20 @@ def montar_email_redefinicao(usuario: Usuario, link: str) -> tuple[str, str]:
         f"{link}\n\n"
         "Se não foi você, ignore este e-mail: sua senha continua a mesma.\n"
     )
-    return assunto, corpo
+    html = email_utils.montar_html(
+        "Redefinição de senha",
+        [
+            f"Olá, {usuario.nome}.",
+            "Recebemos um pedido para redefinir a senha da sua conta no Mitra.",
+        ],
+        "Escolher uma nova senha",
+        link,
+        nota=(
+            f"O link vale por {MINUTOS_VALIDADE_TOKEN_SENHA} minutos e para um único uso. "
+            "Se não foi você, ignore este e-mail: sua senha continua a mesma."
+        ),
+    )
+    return assunto, corpo, html
 
 
 def redefinir_senha(payload: dict, db: Session) -> Usuario:
@@ -192,8 +206,8 @@ def gerar_token_verificacao(usuario: Usuario) -> str:
     )
 
 
-def montar_email_verificacao(usuario: Usuario) -> tuple[str, str]:
-    """(assunto, corpo em texto) do e-mail com o link de confirmação."""
+def montar_email_verificacao(usuario: Usuario) -> tuple[str, str, str]:
+    """(assunto, corpo em texto, corpo em HTML) do e-mail com o link de confirmação."""
     link = f"{URL_FRONTEND}/verificar-email?token={gerar_token_verificacao(usuario)}"
     assunto = "Confirme seu e-mail · Mitra"
     corpo = (
@@ -207,7 +221,21 @@ def montar_email_verificacao(usuario: Usuario) -> tuple[str, str]:
     )
     if EMAIL_SUPORTE:
         corpo += f"\nDúvidas: {EMAIL_SUPORTE}\n"
-    return assunto, corpo
+    html = email_utils.montar_html(
+        "Confirme seu e-mail",
+        [
+            f"Olá, {usuario.nome}.",
+            "Falta só confirmar que este e-mail é seu. Enquanto ele não for confirmado, "
+            "você pode navegar e montar seu perfil, mas não consegue enviar mensagens.",
+        ],
+        "Clique aqui para confirmar sua conta",
+        link,
+        nota=(
+            f"O link vale por {HORAS_VALIDADE_TOKEN_VERIFICACAO} horas. "
+            "Se você não criou uma conta no Mitra, ignore este e-mail."
+        ),
+    )
+    return assunto, corpo, html
 
 
 def verificar_email(payload: dict, db: Session) -> Usuario:
