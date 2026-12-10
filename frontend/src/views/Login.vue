@@ -143,13 +143,22 @@ async function submit() {
 
         <router-link
           :to="{ name: 'register', query: route.query.redirect ? { redirect: route.query.redirect } : {} }"
-          class="block rounded-lg border border-ink py-3.5 text-center text-sm font-semibold"
+          class="block rounded-lg bg-ink py-3.5 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90"
         >
           Criar uma conta nova
         </router-link>
 
-        <p class="pt-2 text-center text-[11px] text-muted">
-          Ao entrar você concorda com os Termos e a Política de Privacidade.
+        <p class="pt-2 text-center text-[12px] text-muted">
+          Ao entrar você concorda com os
+          <router-link to="/termos#termos" class="font-medium text-ink underline underline-offset-2"
+            >Termos de uso</router-link
+          >
+          e a
+          <router-link
+            to="/termos#privacidade"
+            class="font-medium text-ink underline underline-offset-2"
+            >Política de Privacidade</router-link
+          >.
         </p>
       </div>
     </main>
