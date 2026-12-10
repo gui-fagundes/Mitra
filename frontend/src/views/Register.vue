@@ -266,9 +266,11 @@ const papeis: Array<{ id: Papel; t: string; d: string }> = [
             <input v-model="aceito" type="checkbox" class="mt-1" />
             <span>
               Li e concordo com os
-              <a href="#" class="text-ink underline">Termos de uso</a>
+              <a href="/termos#termos" target="_blank" class="text-ink underline">Termos de uso</a>
               e a
-              <a href="#" class="text-ink underline">Política de Privacidade</a>
+              <a href="/termos#privacidade" target="_blank" class="text-ink underline"
+                >Política de Privacidade</a
+              >
               (LGPD).
             </span>
           </label>

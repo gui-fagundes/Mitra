@@ -6,6 +6,8 @@ import { useSessaoStore } from './stores/sessao'
 
 const router = createRouter({
   history: createWebHistory(),
+  // Âncoras (ex.: /termos#privacidade) rolam até a seção; nas demais navegações nada muda.
+  scrollBehavior: (to, _de, salvo) => salvo ?? (to.hash ? { el: to.hash } : undefined),
   routes: [
     // Rotas públicas — não exigem login (RF-BS-01: busca sem cadastro)
     { path: '/', name: 'home', component: Home },
@@ -13,6 +15,11 @@ const router = createRouter({
       path: '/buscar',
       name: 'buscar',
       component: () => import('./views/Buscar.vue'),
+    },
+    {
+      path: '/termos',
+      name: 'termos',
+      component: () => import('./views/Termos.vue'),
     },
     {
       path: '/como-funciona',
