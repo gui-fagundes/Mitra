@@ -19,8 +19,7 @@ roda no próprio Droplet; não é preciso contratar o banco gerenciado.
 
 ## 0. Antes de começar
 
-- **Conta na DigitalOcean.** Estudante: o GitHub Student Developer Pack costuma
-  dar crédito na DigitalOcean.
+- **Conta na DigitalOcean.**
 - **Chave SSH** no seu computador. No PowerShell: `ssh-keygen -t ed25519`
   (aceite o caminho padrão). A chave pública fica em `C:\Users\<você>\.ssh\id_ed25519.pub`.
 - **Serviço de envio de e-mail na porta 2525.** A DigitalOcean bloqueia as portas
@@ -110,9 +109,8 @@ na API e o Caddy registrar o certificado, saia dos logs com Ctrl+C.
 2. Crie uma conta com um e-mail seu e confira se o **e-mail de confirmação chega**.
 3. Envie uma foto de perfil, abra a busca e o perfil público.
 
-O banco começa só com cidades, categorias e serviços. Antes do teste de usabilidade,
-cadastre pela própria interface os prestadores de exemplo que os participantes
-vão encontrar.
+O banco começa só com os dados iniciais das migrações (cidades, categorias e
+serviços). Prestadores e clientes são cadastrados pela própria interface.
 
 ## 8. Backups
 
@@ -180,11 +178,11 @@ New repository secret):
 
 **d) Testar:** aba **Actions → CI e deploy → Run workflow** na `main`.
 
-Para **pausar o deploy automático** , crie em **Variables** a variável `DEPLOY_AUTOMATICO` com valor `false`.
+Para **pausar o deploy automático**, crie em **Variables** a variável `DEPLOY_AUTOMATICO` com valor `false`.
 Os testes continuam rodando a cada push, e o botão **Run workflow** ainda publica
 quando você quiser. Apague a variável para voltar ao automático.
 
-## 10. Encerrar (depois da defesa)
+## 10. Desativar o servidor
 
 1. Rode um último `backup.sh` e baixe a pasta `backups` (passo 8).
 2. No painel da DigitalOcean, **Destroy** no Droplet. A cobrança para na hora;
