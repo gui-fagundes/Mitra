@@ -149,7 +149,7 @@ const colunas: { titulo: string; icone: string; resumo: string; passos: Passo[] 
         <router-link
           v-if="!sessao.logado"
           to="/register"
-          class="rounded-lg border border-rule px-5 py-3 text-sm font-medium hover:bg-surface"
+          class="rounded-lg bg-ink px-5 py-3 text-sm font-medium text-white hover:opacity-90"
         >
           Criar conta
         </router-link>
