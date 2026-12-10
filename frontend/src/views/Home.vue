@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { cidadeApi, rotuloCidade, type Cidade } from '../api/cidade'
 import { taxonomiaApi, type Categoria } from '../api/taxonomia'
@@ -43,6 +43,11 @@ onMounted(async () => {
   }
 })
 
+const cidadeAtual = computed(() => {
+  const cidade = cidades.value.find((c) => c.idcidade === idcidade.value)
+  return cidade ? rotuloCidade(cidade) : 'Rio Grande, RS'
+})
+
 const populares = ['Eletricista', 'Adestramento', 'Aula particular', 'Personal trainer']
 </script>
 
@@ -79,7 +84,7 @@ const populares = ['Eletricista', 'Adestramento', 'Aula particular', 'Personal t
           >
             <!-- Mobile: empilhado -->
             <label
-              class="mb-2 flex items-center gap-2.5 rounded-lg border border-rule bg-bg px-3 py-2.5 md:mb-0 md:border-0 md:border-r md:border-rule-soft md:bg-transparent md:px-3.5 md:py-2.5"
+              class="campo-composto mb-2 flex items-center gap-2.5 rounded-lg border border-rule bg-bg px-3 py-2.5 md:mb-0 md:border-0 md:border-r md:border-rule-soft md:bg-transparent md:px-3.5 md:py-2.5"
             >
               <i class="fa fa-search shrink-0 text-muted"></i>
               <div class="min-w-0 flex-1">
@@ -93,22 +98,16 @@ const populares = ['Eletricista', 'Adestramento', 'Aula particular', 'Personal t
               </div>
             </label>
 
-            <label
+            <!-- Piloto só em Rio Grande: a cidade fica fixa na home (a busca deixa trocar). -->
+            <div
               class="mb-2 flex items-center gap-2.5 rounded-lg border border-rule bg-bg px-3 py-2.5 md:mb-0 md:border-0 md:bg-transparent md:px-3.5 md:py-2.5"
             >
               <i class="fa fa-map-marker shrink-0 text-muted"></i>
               <div class="min-w-0 flex-1">
                 <div class="mono-sm hidden md:block">Cidade</div>
-                <select
-                  v-model="idcidade"
-                  class="w-full appearance-none border-0 bg-transparent text-[15px] outline-none"
-                >
-                  <option v-for="c in cidades" :key="c.idcidade" :value="c.idcidade">
-                    {{ rotuloCidade(c) }}
-                  </option>
-                </select>
+                <div class="truncate text-[15px]">{{ cidadeAtual }}</div>
               </div>
-            </label>
+            </div>
 
             <button
               type="submit"
