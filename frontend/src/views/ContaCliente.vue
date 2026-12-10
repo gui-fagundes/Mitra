@@ -8,11 +8,13 @@ import FormularioDadosConta from '../components/FormularioDadosConta.vue'
 import FotoUsuario from '../components/FotoUsuario.vue'
 import PublicNav from '../components/PublicNav.vue'
 import ListaContratacoes from '../components/ListaContratacoes.vue'
+import TextoTermos from '../components/TextoTermos.vue'
+import { formatarData } from '../utils/formatacao'
 
 const router = useRouter()
 const sessao = useSessaoStore()
 
-type Aba = 'contratacoes' | 'dados' | 'preferencias'
+type Aba = 'contratacoes' | 'dados' | 'preferencias' | 'termos'
 const aba = ref<Aba>('contratacoes')
 
 // Preferências — PATCH /conta (os dados da conta ficam em FormularioDadosConta)
@@ -110,9 +112,12 @@ async function sair() {
             @click="aba = 'preferencias'">
             Preferências
           </button>
-          <a href="#" class="rounded-lg px-3.5 py-2.5 text-sm text-ink-soft hover:bg-bg">
+          <button
+            :class="['rounded-lg px-3.5 py-2.5 text-left text-sm',
+              aba === 'termos' ? 'bg-ink font-medium text-white' : 'text-ink-soft hover:bg-bg']"
+            @click="aba = 'termos'">
             Termos e privacidade
-          </a>
+          </button>
           <router-link
             :to="{ name: 'conta-prestador' }"
             class="mt-2 rounded-lg border border-dashed border-rule px-3.5 py-2.5 text-sm text-ink-soft hover:bg-bg">
@@ -131,6 +136,7 @@ async function sair() {
             { id: 'contratacoes', label: 'Contratações' },
             { id: 'dados', label: 'Dados' },
             { id: 'preferencias', label: 'Preferências' },
+            { id: 'termos', label: 'Termos' },
           ]"
           :key="a.id"
           :class="['py-3 text-sm border-b-2',
@@ -159,6 +165,22 @@ async function sair() {
           </div>
 
           <FormularioDadosConta />
+        </template>
+
+        <!-- TERMOS E PRIVACIDADE -->
+        <template v-else-if="aba === 'termos'">
+          <div class="mb-5">
+            <h1 class="text-xl font-semibold tracking-[-0.01em] md:text-2xl md:tracking-[-0.02em]">
+              Termos e privacidade
+            </h1>
+            <div v-if="sessao.usuario?.aceite_termos_em" class="mt-0.5 text-[13px] text-muted">
+              Você aceitou estes termos em {{ formatarData(sessao.usuario.aceite_termos_em) }}.
+            </div>
+          </div>
+
+          <div class="max-w-[760px]">
+            <TextoTermos />
+          </div>
         </template>
 
         <!-- PREFERÊNCIAS -->
