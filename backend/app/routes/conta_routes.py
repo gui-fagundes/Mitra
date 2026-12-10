@@ -30,8 +30,8 @@ def cadastrar(
 ):
     usuario = conta_services.cadastrar(corpo.model_dump(), db)
     gravar_cookie_sessao(resposta, conta_services.gerar_token(usuario))
-    assunto, texto = conta_services.montar_email_verificacao(usuario)
-    tarefas.add_task(email_utils.enviar_email, usuario.email, assunto, texto)
+    assunto, texto, html = conta_services.montar_email_verificacao(usuario)
+    tarefas.add_task(email_utils.enviar_email, usuario.email, assunto, texto, html)
     return usuario
 
 
@@ -90,8 +90,8 @@ def reenviar_verificacao(
     usuario_logado: Usuario = Depends(obter_usuario_logado),
 ):
     conta_services.exigir_email_pendente(usuario_logado)
-    assunto, texto = conta_services.montar_email_verificacao(usuario_logado)
-    tarefas.add_task(email_utils.enviar_email, usuario_logado.email, assunto, texto)
+    assunto, texto, html = conta_services.montar_email_verificacao(usuario_logado)
+    tarefas.add_task(email_utils.enviar_email, usuario_logado.email, assunto, texto, html)
 
 
 @rotas_conta.post("/senha/esqueci", status_code=204)
@@ -104,8 +104,8 @@ def esqueci_senha(
     resultado = conta_services.solicitar_redefinicao_senha(corpo.model_dump(), db)
     if resultado:
         usuario, link = resultado
-        assunto, texto = conta_services.montar_email_redefinicao(usuario, link)
-        tarefas.add_task(email_utils.enviar_email, usuario.email, assunto, texto)
+        assunto, texto, html = conta_services.montar_email_redefinicao(usuario, link)
+        tarefas.add_task(email_utils.enviar_email, usuario.email, assunto, texto, html)
 
 
 @rotas_conta.post("/senha/redefinir", status_code=204)

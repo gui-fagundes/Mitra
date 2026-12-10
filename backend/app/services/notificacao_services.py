@@ -113,26 +113,50 @@ def _assunto(aviso: _Aviso) -> str:
     return f"Nova mensagem de {nome} · Mitra"
 
 
-def _corpo(aviso: _Aviso) -> str:
+_RODAPE_AVISOS = (
+    "Você recebe estes avisos porque eles estão ligados na sua conta do Mitra. "
+    "Para desligar, desmarque os avisos por e-mail em Minha conta."
+)
+
+
+def _link(aviso: _Aviso) -> tuple[str, str]:
+    """(texto do botão, link): a contratação quando o aviso é sobre ela, senão a conversa."""
     if aviso.idcontratacao is not None and aviso.motivos & {CONTRATACAO, AVALIACAO}:
-        link = f"{URL_FRONTEND}/servico/{aviso.idcontratacao}/confirmar"
-    else:
-        link = f"{URL_FRONTEND}/mensagens/{aviso.conversa.idconversa}"
+        return "Ver a contratação", f"{URL_FRONTEND}/servico/{aviso.idcontratacao}/confirmar"
+    return "Ver a conversa", f"{URL_FRONTEND}/mensagens/{aviso.conversa.idconversa}"
+
+
+def _corpo(aviso: _Aviso) -> str:
+    _, link = _link(aviso)
     corpo = (
         f"Olá, {aviso.destinatario.nome}.\n\n"
         + "\n\n".join(aviso.linhas)
         + f"\n\nPara ver e responder, acesse:\n{link}\n\n"
-        "—\n"
-        "Você recebe estes avisos porque eles estão ligados na sua conta do Mitra. "
-        "Para desligar, desmarque os avisos por e-mail em Minha conta.\n"
+        + _RODAPE_AVISOS
+        + "\n"
     )
     if EMAIL_SUPORTE:
         corpo += f"Dúvidas: {EMAIL_SUPORTE}\n"
     return corpo
 
 
+def _corpo_html(aviso: _Aviso) -> str:
+    botao, link = _link(aviso)
+    titulo = _assunto(aviso).removesuffix(" · Mitra")
+    return email_utils.montar_html(
+        titulo,
+        [f"Olá, {aviso.destinatario.nome}."],
+        botao,
+        link,
+        destaques=aviso.linhas,
+        rodape=_RODAPE_AVISOS,
+        mostrar_link=False,
+    )
+
+
 def montar(pendentes: list[tuple[Conversa, Mensagem, str]], db: Session) -> list[tuple]:
-    """(para, assunto, corpo) de cada e-mail a enviar, um por destinatário e conversa."""
+    """(para, assunto, corpo em texto, corpo em HTML) de cada e-mail a enviar, um por
+    destinatário e conversa."""
     avisos: dict[tuple[int, int], _Aviso] = {}
     for conversa, mensagem, motivo in pendentes:
         # Mensagem desfeita por rollback (ex.: avaliação duplicada) não avisa ninguém.
@@ -157,11 +181,11 @@ def montar(pendentes: list[tuple[Conversa, Mensagem, str]], db: Session) -> list
         else:
             aviso.linhas.append(mensagem.texto)
 
-    return [(a.destinatario.email, _assunto(a), _corpo(a)) for a in avisos.values()]
+    return [(a.destinatario.email, _assunto(a), _corpo(a), _corpo_html(a)) for a in avisos.values()]
 
 
 def agendar(tarefas: BackgroundTasks, db: Session) -> None:
     """Chamada pela rota depois do commit: envia os avisos das mensagens anotadas."""
     pendentes = db.info.pop(CHAVE_PENDENTES, [])
-    for para, assunto, corpo in montar(pendentes, db):
-        tarefas.add_task(email_utils.enviar_email, para, assunto, corpo)
+    for para, assunto, corpo, html in montar(pendentes, db):
+        tarefas.add_task(email_utils.enviar_email, para, assunto, corpo, html)

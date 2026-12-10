@@ -120,13 +120,15 @@ def verificacao_obrigatoria(api):
 
 @pytest.fixture()
 def emails(monkeypatch) -> list[dict]:
-    """Captura os e-mails que a API mandaria (para, assunto, corpo), na ordem."""
+    """Captura os e-mails que a API mandaria (para, assunto, corpo, html), na ordem."""
     from app.utils import email_utils
 
     enviados: list[dict] = []
 
     async def _capturar(para, assunto, corpo_texto, corpo_html=None):
-        enviados.append({"para": para, "assunto": assunto, "corpo": corpo_texto})
+        enviados.append(
+            {"para": para, "assunto": assunto, "corpo": corpo_texto, "html": corpo_html}
+        )
 
     monkeypatch.setattr(email_utils, "enviar_email", _capturar)
     return enviados
