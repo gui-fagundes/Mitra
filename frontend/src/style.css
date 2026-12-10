@@ -100,6 +100,18 @@ body {
   outline-offset: 2px;
 }
 
+/* Campo composto (ícone + rótulo + input sem borda dentro de uma moldura):
+   o contorno do foco vai na moldura inteira, não num retângulo no meio do input. */
+.campo-composto:has(:is(input, select, textarea):focus-visible) {
+  outline: 2px solid var(--color-ink);
+  /* Por dentro da moldura: na barra de busca os campos ficam colados, e um contorno
+     por fora encostaria no campo vizinho e no botão. */
+  outline-offset: -2px;
+}
+.campo-composto :is(input, select, textarea):focus-visible {
+  outline: none;
+}
+
 /* Borda dos campos de formulário: cor da régua em repouso, tinta no foco.
    Um utilitário só no lugar do par "border-rule focus:border-ink". */
 @utility borda-campo {

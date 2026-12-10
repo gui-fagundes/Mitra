@@ -245,11 +245,11 @@ const temMais = computed(() => itens.value.length < total.value)
           <input
             v-model="termoDigitado"
             placeholder="Serviço, nome ou palavra-chave"
-            class="flex-1 border-0 bg-transparent px-3 py-2 text-sm outline-none" />
+            class="flex-1 rounded-md border-0 bg-transparent px-3 py-2 text-sm outline-none" />
           <span class="my-1.5 w-px bg-rule-soft"></span>
           <select
             :value="filtros.idcidade ?? ''"
-            class="flex-1 border-0 bg-transparent px-3 py-2 text-sm outline-none"
+            class="flex-1 rounded-md border-0 bg-transparent px-3 py-2 text-sm outline-none"
             @change="aplicar({ idcidade: Number(($event.target as HTMLSelectElement).value) || undefined })">
             <option value="">Todas as cidades</option>
             <option v-for="c in cidades" :key="c.idcidade" :value="c.idcidade">{{ rotuloCidade(c) }}</option>
