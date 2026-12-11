@@ -26,6 +26,8 @@ services:
       FRONTEND_URL: https://${DOMINIO}
       CORS_ORIGINS: https://${DOMINIO}
       UPLOADS_DIR: /dados/arquivos
+      # O Caddy publica a API em /api; o Swagger (/api/docs) precisa saber do prefixo.
+      ROOT_PATH: /api
     volumes:
       - arquivos:/dados/arquivos
     depends_on:
