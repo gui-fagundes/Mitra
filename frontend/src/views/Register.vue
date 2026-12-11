@@ -6,6 +6,7 @@ import { contaApi, type Papel } from '../api/conta'
 import { ErroApi } from '../api/client'
 import { useSessaoStore } from '../stores/sessao'
 import BrandMark from '../components/BrandMark.vue'
+import CampoSenha from '../components/CampoSenha.vue'
 import { destinoInterno } from '../utils/formatacao'
 
 const route = useRoute()
@@ -251,26 +252,23 @@ const papeis: Array<{ id: Papel; t: string; d: string }> = [
 
             <label class="flex flex-col gap-1.5">
               <span class="text-[13px] font-medium text-ink-soft">Senha</span>
-              <input
+              <CampoSenha
                 v-model="senha"
-                type="password"
                 required
                 minlength="8"
                 autocomplete="new-password"
                 placeholder="Mínimo 8 caracteres"
-                class="h-[46px] rounded-lg border borda-campo bg-surface px-3 text-[15px] outline-none"
               />
             </label>
 
             <label class="flex flex-col gap-1.5">
               <span class="text-[13px] font-medium text-ink-soft">Confirmar senha</span>
-              <input
+              <CampoSenha
                 v-model="senha2"
-                type="password"
                 required
                 minlength="8"
+                autocomplete="new-password"
                 placeholder="Repita a senha"
-                class="h-[46px] rounded-lg border borda-campo bg-surface px-3 text-[15px] outline-none"
               />
             </label>
           </div>
