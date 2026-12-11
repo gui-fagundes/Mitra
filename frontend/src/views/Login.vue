@@ -5,6 +5,7 @@ import { contaApi } from '../api/conta'
 import { ErroApi } from '../api/client'
 import { useSessaoStore } from '../stores/sessao'
 import BrandMark from '../components/BrandMark.vue'
+import CampoSenha from '../components/CampoSenha.vue'
 import { destinoInterno } from '../utils/formatacao'
 
 const route = useRoute()
@@ -108,14 +109,12 @@ async function submit() {
                 Esqueci minha senha
               </router-link>
             </div>
-            <input
+            <CampoSenha
               v-model="senha"
-              type="password"
               required
               minlength="8"
               autocomplete="current-password"
               placeholder="••••••••"
-              class="h-[46px] w-full rounded-lg border borda-campo bg-surface px-3 text-[15px] outline-none"
             />
           </label>
 

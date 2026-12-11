@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { ErroApi } from '../api/client'
 import { contaApi } from '../api/conta'
 import TelaAcesso from '../components/TelaAcesso.vue'
+import CampoSenha from '../components/CampoSenha.vue'
 
 const route = useRoute()
 const token = computed(() => (route.query.token as string | undefined) ?? '')
@@ -58,27 +59,23 @@ async function redefinir() {
     <form v-else class="space-y-5" @submit.prevent="redefinir">
       <label class="block">
         <span class="mb-1.5 block text-[13px] font-medium text-ink-soft">Nova senha</span>
-        <input
+        <CampoSenha
           v-model="senha"
-          type="password"
           required
           minlength="8"
           autocomplete="new-password"
           placeholder="Mínimo 8 caracteres"
-          class="h-[46px] w-full rounded-lg border borda-campo bg-surface px-3 text-[15px] outline-none"
         />
       </label>
 
       <label class="block">
         <span class="mb-1.5 block text-[13px] font-medium text-ink-soft">Repita a senha</span>
-        <input
+        <CampoSenha
           v-model="senha2"
-          type="password"
           required
           minlength="8"
           autocomplete="new-password"
           placeholder="Repita a senha"
-          class="h-[46px] w-full rounded-lg border borda-campo bg-surface px-3 text-[15px] outline-none"
         />
       </label>
 
