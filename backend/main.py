@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -19,7 +20,10 @@ async def ciclo_de_vida(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Mitra", lifespan=ciclo_de_vida)
+# Em produção a API fica atrás do Caddy em /api (o prefixo é removido antes de chegar
+# aqui). ROOT_PATH=/api avisa o Swagger, que passa a buscar /api/openapi.json e a
+# chamar os endpoints com o prefixo. Em desenvolvimento fica vazio.
+app = FastAPI(title="Mitra", lifespan=ciclo_de_vida, root_path=os.getenv("ROOT_PATH", ""))
 
 app.add_middleware(
     CORSMiddleware,
